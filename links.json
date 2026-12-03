@@ -1,9 +1,10 @@
 {
-  "name": "Иван Резник",
+  "name": "СОБОЛЕНКО",
   "subtitle": "Лазерная резка и гравировка фанеры",
   "links": [
-    { "title": "Telegram",  "url": "https://t.me/kontakt129",    "icon": "telegram" },
     { "title": "VK",        "url": "https://vk.ru/sobolenko_hand_made",   "icon": "vk" },
+    { "title": "Telegram",  "url": "https://t.me/kontakt129",    "icon": "telegram" },
+    { "title": "Pinterest",  "url": "https://ru.pinterest.com/skyhold0055/",   "icon": "pinterest" },
     { "title": "Почта",     "url": "sky-hold@ya.ru",      "icon": "email" }
   ]
 }
