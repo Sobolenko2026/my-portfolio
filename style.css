@@ -1,45 +1,130 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
+/* Основной градиент и типографика */
 body {
+  background: linear-gradient(135deg, #f5f0e6 0%, #a2dbe8 100%);
+  color: #1a1a1a;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
   min-height: 100vh;
+}
+
+/* Новогодняя гирлянда сверху */
+.holiday-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.bulb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: pulse 2s infinite ease-in-out;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Расставляем огоньки по гирлянде */
+.bulb:nth-child(1) { left: 5%; background: #ffeb3b; animation-delay: 0s; }
+.bulb:nth-child(2) { left: 18%; background: #f44336; animation-delay: 0.4s; }
+.bulb:nth-child(3) { left: 35%; background: #4caf50; animation-delay: 0.8s; }
+.bulb:nth-child(4) { left: 52%; background: #2196f3; animation-delay: 1.2s; }
+.bulb:nth-child(5) { left: 70%; background: #9c27b0; animation-delay: 1.6s; }
+.bulb:nth-child(6) { left: 88%; background: #ff9800; animation-delay: 0.2s; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Лёгкие снежинки (не мешают кликам) */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* Контейнер с полупрозрачной карточкой */
+.container {
+  max-width: 600px;
+  margin: 60px auto 40px; /* отступ сверху побольше, чтобы гирлянда не мешала */
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+
+h1 {
+  margin-top: 0;
+  color: #0f4c5c;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+p.subtitle {
+  color: #4a6f7a;
+  margin-bottom: 32px;
+}
+
+/* Сетка кнопок */
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 14px;
+}
+
+.link-btn {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  background: #f4f4f2;
-  color: #222;
-  padding: 2rem 1rem;
-}
-
-main { width: 100%; max-width: 400px; text-align: center; }
-
-#avatar {
-  width: 96px; height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 1rem;
-}
-
-h1 { font-size: 1.4rem; }
-#subtitle { color: #777; margin: .3rem 0 1.5rem; font-size: .95rem; }
-
-#links { display: flex; flex-direction: column; gap: .75rem; }
-
-.btn {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .9rem 1.2rem;
-  background: #fff;
-  border: 1px solid #e5e5e2;
+  padding: 18px;
   border-radius: 12px;
-  color: #222;
+  background-color: #ffffff;
+  color: #1a1a1a;
   text-decoration: none;
-  font-weight: 500;
-  transition: transform .15s, box-shadow .15s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+
+.link-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  border-color: rgba(255, 255, 255, 0.8);
 }
-.btn svg { flex-shrink: 0; }
+
+.icon-svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.link-text {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+}
