@@ -1,0 +1,10 @@
+{
+  "name": "Иван Резник",
+  "subtitle": "Лазерная резка и гравировка фанеры",
+  "links": [
+    { "title": "Telegram",  "url": "https://t.me/tвой_ник",    "icon": "telegram" },
+    { "title": "WhatsApp",  "url": "https://wa.me/79000000000", "icon": "whatsapp" },
+    { "title": "VK",        "url": "https://vk.com/tвой_ник",   "icon": "vk" },
+    { "title": "Почта",     "url": "mailto:твоя@почта.ru",      "icon": "email" }
+  ]
+}
